@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="https://d8j0ntlcm91z4.cloudfront.net/user_3Mwf26g3drcYCgMVyJmqfakvRGC/hf_20261215_013108_ac28dc34-1d6f-46b2-8f32-d46e9a298925.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Jua&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F3F5F9; --hero:#FFF4CF; --surface:#FFFFFF; --ink:#18233F; --muted:#5B6782; --line:#D9DEE8;
@@ -138,7 +138,6 @@ input[type=date]{min-width:0;max-width:100%}
 .board .dot{width:10px;height:10px;border-radius:50%;background:var(--blue);display:inline-block}
 .board .dot.res{background:var(--orange)}
 .board .count{font-size:13px;font-weight:700;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted);font-variant-numeric:tabular-nums}
-.card.reserved{border-left-color:var(--orange)}
 .badge.res{background:var(--soft-orange);color:var(--orange)}
 .badge.gray{background:var(--gray-badge);color:var(--muted)}
 .history{margin-top:22px}
@@ -167,27 +166,42 @@ input[type=date]{min-width:0;max-width:100%}
 .rhead h2{margin:0}
 .search{padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-size:15px;min-width:180px}
 .list{display:flex;flex-direction:column;gap:10px}
-.card{background:var(--surface);border:1.5px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;
-  padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
-.card.late{border-left-color:var(--red)}
-.card.done{border-left-color:var(--line);opacity:.75}
+.card{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(24,35,63,.05);transition:box-shadow .15s}
+.card:hover{box-shadow:0 6px 18px rgba(24,35,63,.09)}
+.datebox{border-radius:12px;background:var(--soft-blue);color:var(--blue);text-align:center;padding:7px 0 8px;line-height:1.15}
+.datebox span{display:block;font-size:12px;font-weight:500}
+.datebox b{display:block;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.card.reserved .datebox{background:var(--soft-orange);color:var(--orange)}
+.card.late .datebox{background:var(--soft-red);color:var(--red)}
+.card.done{opacity:.82}
+.card.done .datebox{background:var(--gray-badge);color:var(--muted)}
+.card .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .card .who{font-weight:700;font-size:17px}
 .card .who small{font-weight:400;color:var(--muted);font-size:14px;margin-left:6px}
-.card .what{font-size:15px}
-.card .when{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.card .note{font-size:14px;color:var(--muted);grid-column:1/-1}
+.card .top .badge{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.chip b{margin-left:3px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{width:14px;height:14px;flex:none}
+.meta .per{color:var(--blue);font-weight:700}
+.card.reserved .meta .per{color:var(--orange)}
 .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:2px}
 .badge.late{background:var(--soft-red);color:var(--red)}
 .badge.soon{background:var(--soft-blue);color:var(--blue)}
 .badge.ok{background:var(--soft-green);color:var(--green)}
-.actions{display:flex;flex-direction:column;gap:6px;grid-row:1/4;grid-column:2}
-.actions button{border:1.5px solid var(--ink);background:transparent;border-radius:9px;padding:7px 14px;cursor:pointer;font-size:14px;font-weight:700;white-space:nowrap}
-.actions button.ghost{border-color:var(--line);font-weight:400;color:var(--muted)}
-.actions button:hover{background:var(--ink);color:var(--bg)}
+.actions{display:flex;flex-direction:column;gap:6px}
+.actions button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 15px;cursor:pointer;font-size:13.5px;font-weight:700;white-space:nowrap}
+.actions button[data-ret]:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.actions button[data-cancel]:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.actions button[data-undo]:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.actions button.ghost{font-weight:400;color:var(--muted)}
 .actions button.ghost:hover{background:var(--soft-red);color:var(--red);border-color:var(--red)}
 @media (max-width:520px){
-  .card{grid-template-columns:1fr}
-  .actions{grid-row:auto;grid-column:auto;flex-direction:row}
+  .card{grid-template-columns:56px minmax(0,1fr)}
+  .actions{grid-column:1/-1;flex-direction:row}
+  .actions button{flex:1}
 }
 .none{padding:30px;text-align:center;color:var(--muted);background:var(--surface);border:1.5px dashed var(--line);border-radius:12px}
 
@@ -210,6 +224,77 @@ input[type=date]{min-width:0;max-width:100%}
 .admin-btn:hover{color:var(--ink)}
 .mode{font-size:12px;color:var(--muted);margin-top:24px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== 전체 디자인 (2026-12) ===== */
+:root{--bg:#F5F7FB;--gridline:rgba(47,111,222,.07);--shadow:0 1px 2px rgba(24,35,63,.05),0 8px 24px rgba(24,35,63,.06);--shadow-hi:0 2px 4px rgba(24,35,63,.06),0 14px 32px rgba(24,35,63,.12);--hfont:"Jua","IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1524;--gridline:rgba(255,255,255,.035);--shadow:0 1px 2px rgba(0,0,0,.3);--shadow-hi:0 10px 28px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#0F1524;--gridline:rgba(255,255,255,.035);--shadow:0 1px 2px rgba(0,0,0,.3);--shadow-hi:0 10px 28px rgba(0,0,0,.45)}
+body{background-color:var(--bg);background-image:linear-gradient(var(--gridline) 1px,transparent 1px),linear-gradient(90deg,var(--gridline) 1px,transparent 1px);background-size:26px 26px}
+h1,h2,h3,.item .name,.card .who,.datebox b,.stat b,.primary{font-family:var(--hfont);font-weight:700;font-synthesis:none}
+.wrap{padding-top:24px}
+
+/* 머리 부분 */
+.hero{position:relative;overflow:hidden;box-shadow:var(--shadow);padding:32px 32px 32px 36px}
+.hero-text,.hero-pic{position:relative;z-index:1}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.01em}
+.sub{font-size:16.5px}
+.stat{box-shadow:var(--shadow);padding:12px 18px;min-width:100px}
+.stat b{font-size:30px;color:var(--blue)}
+.hero-pic{border-radius:20px;box-shadow:var(--shadow-hi);transform:rotate(.6deg)}
+
+/* 구역 제목: 패턴블록 모양 표시 */
+h2{font-size:23px;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+h2::before{content:"";width:22px;height:20px;flex:none;background:var(--yellow);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+#formTitle::before{width:14px;height:22px;background:var(--blue);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+#listTitle::before{width:22px;height:19px;background:var(--green);clip-path:polygon(50% 0,100% 100%,0 100%)}
+
+/* 영역 필터 */
+.filters{gap:7px;margin-bottom:16px}
+.filters button{padding:6px 14px;background:var(--surface);box-shadow:var(--shadow);border-color:transparent}
+.filters button:hover{border-color:var(--blue);color:var(--blue)}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* 교구 카드 */
+.catalog{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px}
+.item{border:1.5px solid transparent;border-radius:20px;padding:12px 12px 14px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+.item:hover{border-color:transparent;box-shadow:var(--shadow-hi);transform:translateY(-2px)}
+.item.on{border-color:var(--blue);background:var(--surface);box-shadow:0 0 0 4px var(--soft-blue),var(--shadow-hi)}
+.item.out:hover{transform:none;box-shadow:var(--shadow)}
+.item .photo{border-radius:14px}
+.item .icon{height:auto;aspect-ratio:4/3;justify-content:center;background:var(--soft-blue);border-radius:14px}
+.item .icon svg{transform:scale(1.25)}
+.item .name{font-size:18px;line-height:1.25;margin-top:2px}
+.item .area{align-self:flex-start;margin-top:-2px;font-size:12px;font-weight:700;background:var(--soft-blue);border-radius:999px;padding:1px 9px}
+.check{top:18px;right:18px;width:28px;height:28px;font-size:15px;box-shadow:0 2px 8px rgba(47,111,222,.4)}
+.qty button{border-radius:50%;width:32px;height:32px}
+.qty button:not(:disabled):hover{border-color:var(--blue);color:var(--blue)}
+.item .links{gap:12px}
+@media (max-width:520px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{padding:10px 10px 12px;border-radius:16px}.item .name{font-size:16.5px}.check{top:15px;right:15px}}
+
+/* 대여·예약 정보 */
+.panel{border:1.5px solid var(--line);border-top:6px solid var(--blue);border-radius:22px;padding:22px;box-shadow:var(--shadow-hi)}
+input[type=text],input[type=date],textarea{background:var(--surface);border-radius:12px}
+input:focus,textarea:focus{box-shadow:0 0 0 4px var(--soft-blue)}
+.quick button{background:var(--surface)}
+.pchips button{border-radius:11px}
+.picked{background:var(--bg);border:none;border-radius:14px;padding:12px 14px}
+.primary{background:var(--blue);color:#fff;border-radius:14px;padding:14px;font-size:20px;box-shadow:0 6px 16px rgba(47,111,222,.35);transition:transform .12s,box-shadow .12s}
+.primary:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(47,111,222,.42)}
+.primary:disabled{background:var(--muted);box-shadow:none}
+
+/* 현황 */
+.rentals{margin-top:52px}
+.board-head{border-color:transparent;border-top-color:var(--blue);box-shadow:var(--shadow)}
+.board-head.res{border-top-color:var(--orange)}
+.board h3{font-size:20px}
+.card{border-color:transparent;border-radius:18px;box-shadow:var(--shadow)}
+.card:hover{box-shadow:var(--shadow-hi)}
+.search{border-radius:999px;padding:9px 16px;background:var(--surface);box-shadow:var(--shadow);border-color:transparent}
+.history summary{font-weight:700}
+.none{border-radius:18px;background:var(--surface)}
+.toast{border-radius:999px;padding:11px 22px;box-shadow:var(--shadow-hi)}
+.modal{border-radius:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.item:hover,.primary:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -762,12 +847,24 @@ function badgeOf(r){
   if(left<=2) return `<span class="badge soon">${left}일 남음</span>`;
   return '';
 }
+const ICO = {
+  clock:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6" stroke-linecap="round"/></svg>',
+  cal:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.8v2.6M10.5 1.8v2.6" stroke-linecap="round"/></svg>',
+  note:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3z" stroke-linejoin="round"/><path d="M5.5 8h5M5.5 10.8h3.5" stroke-linecap="round"/></svg>',
+  back:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 4 3 7l3 3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 7H10a3 3 0 0 1 0 6H8" stroke-linecap="round"/></svg>',
+};
+const shortDate = s => { const d = new Date(s+'T00:00:00'); return `${d.getMonth()+1}/${d.getDate()}(${'일월화수목금토'[d.getDay()]})`; };
 function cardHTML(r){
   const late = isRenting(r) && adminCode && r.end < today();
   const cls = r.status!=='active' ? 'done' : isReserved(r) ? 'reserved' : late ? 'late' : '';
-  const items = (r.items||[]).map(x=>`${esc(x.id)} ${x.qty}세트`).join(', ');
-  const range = r.start===r.end ? `${fmt(r.start)} · ${periodsLabel(r.periods) || '종일'}` : `${fmt(r.start)} ~ ${fmt(r.end)}`;
-  const when = r.status==='returned' && r.returnedOn ? `${range} · ${fmt(r.returnedOn)} 반납` : range;
+  const d = new Date(r.start+'T00:00:00');
+  const datebox = `<div class="datebox" aria-hidden="true"><span>${d.getMonth()+1}월</span><b>${d.getDate()}</b><span>${'일월화수목금토'[d.getDay()]}</span></div>`;
+  const chips = (r.items||[]).map(x=>`<span class="chip">${esc(x.id)}<b>×${+x.qty||0}</b></span>`).join('');
+  const meta = [];
+  if(r.start===r.end) meta.push(`<span>${ICO.clock}<span class="per">${esc(periodsLabel(r.periods) || '종일')}</span></span>`);
+  else meta.push(`<span>${ICO.cal}${shortDate(r.start)} → ${shortDate(r.end)} · ${diffDays(r.start,r.end)+1}일</span>`);
+  if(r.status==='returned' && r.returnedOn) meta.push(`<span>${ICO.back}${shortDate(r.returnedOn)} 반납</span>`);
+  if(r.note) meta.push(`<span>${ICO.note}${esc(r.note)}</span>`);
   let main = '';
   if(!r.pending){
     if(isRenting(r)) main = `<button type="button" data-ret="${esc(r.id)}">반납 처리</button>`;
@@ -776,11 +873,13 @@ function cardHTML(r){
   }
   const del = adminCode && !r.pending ? `<button type="button" class="ghost" data-del="${esc(r.id)}">기록 삭제</button>` : '';
   return `<article class="card ${cls}">
-    <div class="who">${esc(who(r))}${r.borrower&&r.group?`<small>${esc(r.borrower)}</small>`:''}${badgeOf(r)}</div>
-    <div class="actions">${main}${del}</div>
-    <div class="what">${items}</div>
-    <div class="when">${when}</div>
-    ${r.note?`<div class="note">${esc(r.note)}</div>`:''}
+    ${datebox}
+    <div>
+      <div class="top"><span class="who">${esc(who(r))}${r.borrower&&r.group?`<small>${esc(r.borrower)}</small>`:''}</span>${badgeOf(r)}</div>
+      <div class="chips">${chips}</div>
+      <div class="meta">${meta.join('')}</div>
+    </div>
+    ${main||del ? `<div class="actions">${main}${del}</div>` : ''}
   </article>`;
 }
 function renderList(){
