@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>북가좌 K-STEM 수학 교구 대여</title>
+<link rel="icon" type="image/png" href="https://d8j0ntlcm91z4.cloudfront.net/user_3Mwf26g3drcYCgMVyJmqfakvRGC/hf_20261215_013108_ac28dc34-1d6f-46b2-8f32-d46e9a298925.png">
+<link rel="apple-touch-icon" href="https://d8j0ntlcm91z4.cloudfront.net/user_3Mwf26g3drcYCgMVyJmqfakvRGC/hf_20261215_013108_ac28dc34-1d6f-46b2-8f32-d46e9a298925.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#18233F; --muted:#5B6782; --line:#D9DEE8;
+  --bg:#F3F5F9; --hero:#FFF4CF; --surface:#FFFFFF; --ink:#18233F; --muted:#5B6782; --line:#D9DEE8;
   --yellow:#F2B705; --red:#E0453A; --blue:#2F6FDE; --green:#2E9B52; --orange:#F07B1F;
   --soft-blue:#E6EEFC; --soft-red:#FCE9E7; --soft-green:#E3F3E8; --soft-orange:#FDEBD8; --gray-badge:#E9ECF2;
   box-sizing:border-box;
@@ -18,12 +20,12 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#111827; --surface:#1A2335; --ink:#EEF1F7; --muted:#A3AEC5; --line:#2E3A52;
+    --bg:#111827; --hero:#1E2A42; --surface:#1A2335; --ink:#EEF1F7; --muted:#A3AEC5; --line:#2E3A52;
     --soft-blue:#1F2E4F; --soft-red:#3E2226; --soft-green:#1C3A29; --soft-orange:#3D2A18; --gray-badge:#2A3346; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#111827; --surface:#1A2335; --ink:#EEF1F7; --muted:#A3AEC5; --line:#2E3A52;
+  --bg:#111827; --hero:#1E2A42; --surface:#1A2335; --ink:#EEF1F7; --muted:#A3AEC5; --line:#2E3A52;
   --soft-blue:#1F2E4F; --soft-red:#3E2226; --soft-green:#1C3A29; --soft-orange:#3D2A18; --gray-badge:#2A3346; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
@@ -37,14 +39,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
 
 /* Header: pattern-block strip */
-header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.brand{display:flex;align-items:center;gap:16px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center;background:var(--hero);border-radius:24px;padding:28px 28px 28px 32px;margin-bottom:30px}
+.hero.nopic{grid-template-columns:1fr}
+.hero.nopic .hero-pic{display:none}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:20px;gap:18px}}
+.hero .blocks{margin-bottom:14px}
+.hero-pic{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:var(--surface);box-shadow:0 10px 30px rgba(24,35,63,.12)}
+.hero-pic img{width:100%;height:100%;object-fit:cover;display:block}
+
 .blocks{display:flex;gap:3px;align-items:flex-end}
 .blocks svg{display:block}
-h1{margin:0;font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-0.02em;line-height:1.15}
-.sub{margin:4px 0 0;color:var(--muted);font-size:15px}
-.stats{display:flex;gap:22px}
-.stat{text-align:right}
+h1{margin:0;font-size:clamp(30px,4.4vw,44px);font-weight:700;letter-spacing:-0.025em;line-height:1.12}
+.sub{margin:10px 0 0;color:var(--muted);font-size:16px}
+.stats{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.stat{background:var(--surface);border-radius:14px;padding:10px 16px;min-width:92px}
 .stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1}
 .stat span{font-size:13px;color:var(--muted)}
 .stat.late b{color:var(--red)}
@@ -121,7 +129,12 @@ input[type=date]{min-width:0;max-width:100%}
 .stat.res b{color:var(--orange)}
 .boards{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
 @media (max-width:880px){.boards{grid-template-columns:1fr}}
-.board h3{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.board h3{font-size:17px;margin:0;display:flex;align-items:center;gap:8px}
+.board-head{display:flex;align-items:center;gap:14px;background:var(--surface);border:1.5px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:10px 16px 10px 10px;margin-bottom:12px}
+.board-head.res{border-top-color:var(--orange)}
+.bimg{width:96px;aspect-ratio:4/3;object-fit:cover;border-radius:11px;background:var(--hero);flex:none}
+.hero .appicon{width:56px;height:56px;border-radius:14px;display:block;margin-bottom:14px;box-shadow:0 4px 12px rgba(24,35,63,.18)}
+.hero.hasicon .blocks{display:none}
 .board .dot{width:10px;height:10px;border-radius:50%;background:var(--blue);display:inline-block}
 .board .dot.res{background:var(--orange)}
 .board .count{font-size:13px;font-weight:700;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -201,23 +214,23 @@ input[type=date]{min-width:0;max-width:100%}
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="brand">
+  <header class="hero" id="hero">
+    <div class="hero-text">
+      <img class="appicon" data-art="icon" alt="" aria-hidden="true">
       <div class="blocks" aria-hidden="true">
         <svg width="34" height="30" viewBox="0 0 34 30"><polygon points="8.5,0 25.5,0 34,15 25.5,30 8.5,30 0,15" fill="var(--yellow)"/></svg>
         <svg width="20" height="30" viewBox="0 0 20 30"><polygon points="10,0 20,15 10,30 0,15" fill="var(--blue)"/></svg>
         <svg width="30" height="26" viewBox="0 0 30 26"><polygon points="15,0 30,26 0,26" fill="var(--green)"/></svg>
         <svg width="40" height="18" viewBox="0 0 40 18"><polygon points="10,0 30,0 40,18 0,18" fill="var(--red)"/></svg>
       </div>
-      <div>
-        <h1>북가좌 K-STEM 수학 교구 대여</h1>
-        <p class="sub">문의는 4학년 7반으로 부탁드립니다~</p>
+      <h1>북가좌 K-STEM<br>수학 교구 대여</h1>
+      <p class="sub">문의는 4학년 7반으로 부탁드립니다~</p>
+      <div class="stats">
+        <div class="stat"><b id="statActive">0</b><span>대여 중</span></div>
+        <div class="stat res"><b id="statReserved">0</b><span>예약</span></div>
       </div>
     </div>
-    <div class="stats">
-      <div class="stat"><b id="statActive">0</b><span>대여 중</span></div>
-      <div class="stat res"><b id="statReserved">0</b><span>예약</span></div>
-    </div>
+    <figure class="hero-pic" id="heroPic"><img id="heroImg" data-art="hero" alt="책상 위에 놓인 패턴블록, 칠교판, 연결 큐브, 분수 조각 등 수학 교구 그림"></figure>
   </header>
 
   <div class="grid">
@@ -277,11 +290,11 @@ input[type=date]{min-width:0;max-width:100%}
     </div>
     <div class="boards">
       <div class="board">
-        <h3><span class="dot"></span>대여 중 <span class="count" id="cntActive">0</span></h3>
+        <div class="board-head"><img class="bimg" data-art="rent" alt="" aria-hidden="true"><h3><span class="dot"></span>대여 중 <span class="count" id="cntActive">0</span></h3></div>
         <div class="list" id="listActive"></div>
       </div>
       <div class="board">
-        <h3><span class="dot res"></span>예약 <span class="count" id="cntReserved">0</span></h3>
+        <div class="board-head res"><img class="bimg" data-art="reserve" alt="" aria-hidden="true"><h3><span class="dot res"></span>예약 <span class="count" id="cntReserved">0</span></h3></div>
         <div class="list" id="listReserved"></div>
       </div>
     </div>
@@ -874,6 +887,28 @@ function openModal({title, desc='', okLabel='확인', danger=false, input=false}
 }
 const askConfirm = (title, desc, okLabel, danger) => openModal({title, desc, okLabel, danger});
 const askInput = (title) => openModal({title, okLabel:'확인', input:true});
+
+/* ---------- 그림 (힉스필드로 만든 그림) ----------
+   깃허브 images 폴더의 파일(hero.png, rent.png, reserve.png, icon.png)을 먼저 쓰고,
+   없으면 힉스필드 주소에서 불러옴. 둘 다 안 되면 그림 자리를 감춤. */
+{
+  const ART = {
+    hero:    ['images/hero.png',    'https://d8j0ntlcm91z4.cloudfront.net/user_3Mwf26g3drcYCgMVyJmqfakvRGC/hf_20261215_012428_df193f2b-78c7-459f-91a0-b6dce5b17597.png'],
+    rent:    ['images/rent.png',    'https://d8j0ntlcm91z4.cloudfront.net/user_3Mwf26g3drcYCgMVyJmqfakvRGC/hf_20261215_013109_d6c16401-c8d7-4a06-9231-2e73a65994f2.png'],
+    reserve: ['images/reserve.png', 'https://d8j0ntlcm91z4.cloudfront.net/user_3Mwf26g3drcYCgMVyJmqfakvRGC/hf_20261215_013107_ffc66937-60c1-4064-a3e5-cc8bdd298e24.png'],
+    icon:    ['images/icon.png',    'https://d8j0ntlcm91z4.cloudfront.net/user_3Mwf26g3drcYCgMVyJmqfakvRGC/hf_20261215_013108_ac28dc34-1d6f-46b2-8f32-d46e9a298925.png'],
+  };
+  document.querySelectorAll('img[data-art]').forEach(img=>{
+    const key = img.dataset.art, srcs = ART[key] || []; let i = 0;
+    const fail = () => {
+      if(key==='hero') $('#hero').classList.add('nopic');
+      img.remove();
+    };
+    img.addEventListener('error', ()=>{ if(i < srcs.length) img.src = srcs[i++]; else fail(); });
+    if(key==='icon') img.addEventListener('load', ()=> $('#hero').classList.add('hasicon'), {once:true});
+    if(srcs.length) img.src = srcs[i++]; else fail();
+  });
+}
 
 /* ---------- 시작 ---------- */
 renderAdmin();
